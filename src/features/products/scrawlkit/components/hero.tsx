@@ -49,8 +49,10 @@ export function ScrawlkitHero() {
 
         <div className="mt-12 grid grid-cols-2 gap-8 text-center md:grid-cols-4">
           <div>
-            <div className="text-3xl font-bold">8</div>
-            <div className="text-sm text-muted-foreground">Templates</div>
+            <div className="text-3xl font-bold">3 sizes</div>
+            <div className="text-sm text-muted-foreground">
+              9:16, 1:1 and 16:9
+            </div>
           </div>
           <div>
             <div className="text-3xl font-bold">1080p</div>

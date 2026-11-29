@@ -1,7 +1,7 @@
 import { visit } from "unist-util-visit";
 
 import type { UnistNode, UnistTree } from "@/types/unist";
-import { addQueryParams } from "@/utils/url";
+import { addQueryParams, scrawlkitPath } from "@/utils/url";
 
 export function rehypeAddQueryParams(params: Record<string, string>) {
   return (tree: UnistTree) => {
@@ -23,6 +23,12 @@ export function rehypeAddQueryParams(params: Record<string, string>) {
         href.startsWith("tel:") ||
         href.startsWith("#")
       ) {
+        return;
+      }
+
+      // Scrawlkit's inner pages keep the URL in its sitemap, so a crawler
+      // is sent to the page itself and not a tagged copy. Its homepage is tagged.
+      if ((scrawlkitPath(href) ?? "/") !== "/") {
         return;
       }
 

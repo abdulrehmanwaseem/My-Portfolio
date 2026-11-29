@@ -21,6 +21,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Code, Heading } from "@/components/ui/typography";
 import { UTM_PARAMS } from "@/config/site";
+import { externalLinkOptions } from "@/lib/external-link-options";
 import { rehypeAddQueryParams } from "@/lib/rehype-add-query-params";
 import { rehypeComponent } from "@/lib/rehype-component";
 import { rehypeNpmCommand } from "@/lib/rehype-npm-command";
@@ -154,10 +155,7 @@ const options: MDXRemoteProps["options"] = {
   mdxOptions: {
     remarkPlugins: [remarkGfm, remarkCodeImport],
     rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        { target: "_blank", rel: "nofollow noopener noreferrer" },
-      ],
+      [rehypeExternalLinks, externalLinkOptions],
       rehypeSlug,
       rehypeComponent,
       () => (tree) => {
